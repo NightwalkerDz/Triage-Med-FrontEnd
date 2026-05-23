@@ -32,7 +32,7 @@ export function Navbar() {
           </span>
           <div>
             <p className="text-lg font-semibold text-slate-900">Triage-Med</p>
-            <p className="text-xs text-slate-500">Clinique — Triage aux urgences</p>
+            <p className="text-xs text-slate-500">Clinique Mecheria — Triage aux urgences</p>
           </div>
         </Link>
         <div className="flex flex-wrap items-center gap-3">
