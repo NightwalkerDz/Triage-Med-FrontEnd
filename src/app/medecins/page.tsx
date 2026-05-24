@@ -141,13 +141,13 @@ export default function MedecinsPage() {
       {data && (
         <div className="overflow-x-auto rounded-xl border border-slate-200 bg-white shadow-sm">
           <table className="w-full min-w-[720px] text-left text-sm">
-            <thead className="border-b border-slate-200 bg-slate-50">
+            <thead className="border-b border-slate-200 bg-slate-50 text-slate-700">
               <tr>
-                <th className="px-4 py-3 font-semibold text-slate-700">Médecin</th>
-                <th className="px-4 py-3 font-semibold text-slate-700">Spécialité</th>
-                <th className="px-4 py-3 font-semibold text-slate-700">Contact</th>
-                <th className="px-4 py-3 font-semibold text-slate-700">Statut</th>
-                <th className="px-4 py-3 font-semibold text-slate-700">Actions</th>
+                <th className="px-4 py-3 font-semibold">Médecin</th>
+                <th className="px-4 py-3 font-semibold">Spécialité</th>
+                <th className="px-4 py-3 font-semibold">Contact</th>
+                <th className="px-4 py-3 font-semibold">Statut</th>
+                <th className="px-4 py-3 text-center font-semibold">Actions</th>
               </tr>
             </thead>
             <tbody>
@@ -173,7 +173,7 @@ export default function MedecinsPage() {
                       {m.actif ? "Actif" : "Inactif"}
                     </span>
                   </td>
-                  <td className="px-4 py-3">
+                  <td className="px-4 py-3 text-center">
                     {m.actif && (
                       <button
                         type="button"
@@ -186,9 +186,12 @@ export default function MedecinsPage() {
                             deactivateMutation.mutate(m.id);
                           }
                         }}
-                        className="text-sm text-red-600 hover:underline"
+                        className="btn-action-delete"
+                        title="Désactiver"
                       >
-                        Désactiver
+                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="2">
+                          <path strokeLinecap="round" strokeLinejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z" />
+                        </svg>
                       </button>
                     )}
                   </td>

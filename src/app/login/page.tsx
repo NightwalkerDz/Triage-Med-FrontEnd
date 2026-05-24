@@ -43,7 +43,7 @@ export default function LoginPage() {
 
   return (
     <div className="flex flex-1 items-center justify-center bg-gradient-to-br from-slate-50 to-medical-50 px-4">
-      <div className="w-full max-w-md rounded-2xl border border-slate-200 bg-white p-8 shadow-lg">
+      <div className="w-full max-w-md rounded-2xl border border-slate-200 bg-white p-8 shadow-sm">
         <div className="mb-8 text-center">
           <span className="inline-flex h-14 w-14 items-center justify-center rounded-xl bg-medical-600 text-xl font-bold text-white">
             TM

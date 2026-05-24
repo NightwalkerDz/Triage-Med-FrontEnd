@@ -1,20 +1,31 @@
 "use client";
 
-import { useQuery } from "@tanstack/react-query";
+import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import Link from "next/link";
-import { useParams } from "next/navigation";
-import { fetchPatient } from "@/lib/api";
+import { useParams, useRouter } from "next/navigation";
+import { deletePatient, fetchPatient } from "@/lib/api";
 import { formatHeure } from "@/lib/urgence";
 import { UrgenceBadge } from "@/components/UrgenceBadge";
 import { UrgenceResult } from "@/components/UrgenceResult";
 
 export default function PatientDetailPage() {
+  const router = useRouter();
+  const queryClient = useQueryClient();
   const params = useParams();
   const id = params.id as string;
 
   const { data, isLoading, isError } = useQuery({
     queryKey: ["patient", id],
     queryFn: () => fetchPatient(id),
+  });
+
+  const deleteMutation = useMutation({
+    mutationFn: () => deletePatient(Number(id)),
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ["patients"] });
+      queryClient.invalidateQueries({ queryKey: ["dashboard"] });
+      router.push("/patients");
+    },
   });
 
   if (isLoading) {
@@ -55,7 +66,22 @@ export default function PatientDetailPage() {
             {formatHeure(data.created_at)}
           </p>
         </div>
-        <UrgenceBadge niveau={data.triage.niveau_urgence} className="text-sm" />
+        <div className="flex items-center gap-3">
+          <UrgenceBadge niveau={data.triage.niveau_urgence} className="text-sm" />
+          <button
+            onClick={() => {
+              if (confirm(`Supprimer définitivement le dossier de ${data.prenom} ${data.nom} ?`)) {
+                deleteMutation.mutate();
+              }
+            }}
+            className="btn-action-delete"
+            title="Supprimer le dossier"
+          >
+            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="2">
+              <path strokeLinecap="round" strokeLinejoin="round" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" />
+            </svg>
+          </button>
+        </div>
       </div>
 
       <section className="rounded-xl border border-slate-200 bg-white p-6 shadow-sm">

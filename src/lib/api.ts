@@ -113,6 +113,14 @@ export async function fetchTriageConfig(): Promise<TriageConfig> {
   return data;
 }
 
+export async function deletePatient(id: number): Promise<void> {
+  await api.delete(`/patients/${id}`);
+}
+
+export async function deleteTriage(id: number): Promise<void> {
+  await api.delete(`/triage/${id}`);
+}
+
 export async function evaluerTriage(
   symptomes: string[]
 ): Promise<EvaluationResult> {

@@ -61,7 +61,7 @@ export function Navbar() {
             <button
               type="button"
               onClick={() => logout()}
-              className="rounded-lg px-3 py-2 text-sm font-medium text-slate-600 hover:bg-slate-100"
+              className="btn-secondary whitespace-nowrap px-3 py-2 text-xs"
             >
               Déconnexion
             </button>

@@ -90,7 +90,7 @@ export default function DashboardPage() {
           <h2 className="text-lg font-semibold text-slate-900">
             Derniers triages
           </h2>
-          <Link href="/patients" className="text-sm font-medium text-medical-600 hover:underline">
+          <Link href="/patients" className="rounded-lg px-3 py-1.5 text-sm font-medium text-medical-600 transition hover:bg-medical-50">
             Voir tout →
           </Link>
         </div>
