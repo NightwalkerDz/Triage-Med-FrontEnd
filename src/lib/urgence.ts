@@ -113,3 +113,10 @@ export const THEME_OPTIONS: { value: UrgencyTheme; label: string }[] = [
   { value: "purple", label: "Violet" },
   { value: "slate", label: "Gris" },
 ];
+
+export const URGENCY_EMOJIS = [
+  "🔴", "🟠", "🟡", "🟢", "🔵", "🟣", "⚪",
+  "🚨", "🆘", "⛑️", "🩺", "🏥", "💉", "🩸",
+  "❤️", "🫀", "🫁", "🧠", "🔥", "⚡", "⏰",
+  "🤒", "🤕", "😷", "✅", "📋", "🔔", "⚠️",
+];

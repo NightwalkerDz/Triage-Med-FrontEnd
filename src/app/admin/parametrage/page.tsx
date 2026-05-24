@@ -13,7 +13,7 @@ import {
   updateSymptom,
   updateUrgencyLevel,
 } from "@/lib/api";
-import { THEME_OPTIONS, getUrgencyStyle } from "@/lib/urgence";
+import { THEME_OPTIONS, URGENCY_EMOJIS, getUrgencyStyle } from "@/lib/urgence";
 import type {
   SymptomFormData,
   UrgencyLevelFormData,
@@ -274,13 +274,24 @@ export default function ParametragePage() {
                   />
                 </Field>
                 <Field label="Emoji">
-                  <input
-                    className="input-field"
-                    value={levelForm.emoji}
-                    onChange={(e) =>
-                      setLevelForm({ ...levelForm, emoji: e.target.value })
-                    }
-                  />
+                  <div className="mt-1 flex flex-wrap gap-1.5">
+                    {URGENCY_EMOJIS.map((emoji) => (
+                      <button
+                        key={emoji}
+                        type="button"
+                        onClick={() =>
+                          setLevelForm({ ...levelForm, emoji })
+                        }
+                        className={`flex h-9 w-9 items-center justify-center rounded-lg text-lg transition ${
+                          levelForm.emoji === emoji
+                            ? "bg-medical-600 ring-2 ring-medical-300"
+                            : "bg-slate-100 hover:bg-slate-200"
+                        }`}
+                      >
+                        {emoji}
+                      </button>
+                    ))}
+                  </div>
                 </Field>
                 <Field label="Couleur">
                   <select
